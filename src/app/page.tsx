@@ -1,4 +1,5 @@
-import { ArrowRight, Check } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,8 +7,38 @@ import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { DirectBookingCalculator } from "@/components/DirectBookingCalculator";
+import { SeasonExperienceGuide } from "@/components/SeasonExperienceGuide";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { CABINS, FAQS, PROCESS_STEPS } from "@/data/b2b";
 import { SITE } from "@/lib/site";
+
+const DIRECT_COMPARISON = [
+  {
+    axis: "Comisión de reserva",
+    ota: "+15% a 18% de recargo en Booking / Airbnb",
+    direct: "0% comisión · Mejor tarifa directa garantizada",
+  },
+  {
+    axis: "Tinaja caliente de ciprés",
+    ota: "Cobro adicional por carga y reserva por correo",
+    direct: "1 carga de cortesía en estadías de 3 o más noches",
+  },
+  {
+    axis: "Pago para bloquear fechas",
+    ota: "100% del monto cobrado al instante",
+    direct: "Solo 30% de abono · Saldo al llegar al lodge",
+  },
+  {
+    axis: "Cambio de fechas",
+    ota: "Políticas rígidas con penalización automática",
+    direct: "Reprogramación sin multa avisando con 7 días",
+  },
+  {
+    axis: "Horario de salida",
+    ota: "Check-out estricto a las 11:00 AM",
+    direct: "Late check-out hasta las 14:00 (sujeto a disponibilidad)",
+  },
+] as const;
 
 function formatClp(amount: number) {
   return new Intl.NumberFormat("es-CL", {
@@ -24,34 +55,49 @@ export default function HomePage() {
       <main>
         {/* Hero */}
         <section className="section-pad border-b border-ghost">
-          <div className="shell max-w-4xl">
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="rounded-[5px] border border-ghost-strong bg-surface px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">
-                Demo Hospitalidad · Studio Onyx
-              </span>
-              <p className="type-label">
-                {SITE.name} · {SITE.city}
+          <div className="shell">
+            <div className="max-w-4xl">
+              <div className="mb-6 flex flex-wrap items-center gap-3">
+                <span className="rounded-[5px] border border-ghost-strong bg-surface px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">
+                  Demo Hospitalidad · Studio Onyx
+                </span>
+                <p className="type-label">
+                  {SITE.name} · {SITE.city}
+                </p>
+              </div>
+              <h1 className="type-display text-on-surface">
+                Cabañas boutique frente al bosque nativo. Reserva directa sin comisiones.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-surface-variant">
+                Desconexión real a orillas del Lago Ranco con arquitectura en madera nativa, tinajas privadas de ciprés
+                y tarifa directa garantizada — hasta un 18% menos que en plataformas intermediarias.
               </p>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <ButtonLink href="#reservar">
+                  Simular reserva directa <ArrowRight className="h-4 w-4" />
+                </ButtonLink>
+                <a
+                  href={SITE.whatsappHref("Hola, me gustaría consultar disponibilidad en Bosque Vivo Lodge.")}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center px-3 text-sm font-medium text-on-surface-variant hover:text-on-surface"
+                >
+                  Hablar con anfitriones →
+                </a>
+              </div>
             </div>
-            <h1 className="type-display text-on-surface">
-              Cabañas boutique frente al bosque nativo. Reserva directa sin comisiones.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-surface-variant">
-              Desconexión real a orillas del Lago Ranco con arquitectura en madera nativa, tinajas privadas y reserva
-              directa con mejor tarifa garantizada que en Booking o Airbnb.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <ButtonLink href="#reservar">
-                Simular reserva directa <ArrowRight className="h-4 w-4" />
-              </ButtonLink>
-              <a
-                href={SITE.whatsappHref("Hola, me gustaría consultar disponibilidad en Bosque Vivo Lodge.")}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-11 items-center px-3 text-sm font-medium text-on-surface-variant hover:text-on-surface"
-              >
-                Hablar con anfitriones →
-              </a>
+
+            <div className="mt-12 overflow-hidden rounded-[12px] border border-ghost-strong bg-surface">
+              <div className="relative aspect-[16/9] w-full">
+                <Image
+                  src="/images/hero-lodge.jpg"
+                  alt="Vista nocturna arquitectónica de Bosque Vivo Lodge frente al Lago Ranco rodeado de bosque nativo"
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -62,31 +108,42 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Refugios"
               title="Tres cabañas independientes rodeadas de bosque nativo"
-              description="Privacidad real, vista abierta y equipamiento completo para escapadas en pareja, familia o teletrabajo."
+              description="Privacidad real, arquitectura contemporánea en madera y equipamiento completo para escapadas en pareja, familia o teletrabajo."
             />
             <div className="grid gap-6 md:grid-cols-3">
               {CABINS.map((cabin) => (
-                <Card key={cabin.id} interactive className="flex flex-col justify-between bg-bg">
+                <Card key={cabin.id} interactive className="flex flex-col justify-between overflow-hidden bg-bg p-0">
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-outline">{cabin.step}</span>
-                      <span className="rounded-[5px] border border-ghost-strong px-2 py-0.5 text-[11px] text-on-surface-variant">
-                        {cabin.highlight}
-                      </span>
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-ghost">
+                      <Image
+                        src={cabin.image}
+                        alt={cabin.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 420px"
+                        className="object-cover transition-transform duration-500 hover:scale-105"
+                      />
                     </div>
-                    <h3 className="type-h3 mt-4 text-on-surface">{cabin.name}</h3>
-                    <p className="mt-1 text-xs text-outline">{cabin.area}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">{cabin.description}</p>
-                    <ul className="mt-4 space-y-2 border-t border-ghost pt-4 text-xs text-on-surface-variant">
-                      {cabin.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-on-surface" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="p-6 pb-0">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-outline">{cabin.step}</span>
+                        <span className="rounded-[5px] border border-ghost-strong px-2 py-0.5 text-[11px] text-on-surface-variant">
+                          {cabin.highlight}
+                        </span>
+                      </div>
+                      <h3 className="type-h3 mt-4 text-on-surface">{cabin.name}</h3>
+                      <p className="mt-1 text-xs text-outline">{cabin.area}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">{cabin.description}</p>
+                      <ul className="mt-4 space-y-2 border-t border-ghost pt-4 text-xs text-on-surface-variant">
+                        {cabin.features.map((feat) => (
+                          <li key={feat} className="flex items-start gap-2">
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-on-surface" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                  <div className="mt-6 flex items-baseline justify-between border-t border-ghost pt-4">
+                  <div className="mx-6 my-6 flex items-baseline justify-between border-t border-ghost pt-4">
                     <span className="text-xs text-on-surface-variant">Tarifa directa</span>
                     <span className="font-display text-lg font-semibold text-on-surface">
                       {formatClp(cabin.nightlyClp)} <span className="text-xs font-normal text-outline">/ noche</span>
@@ -95,6 +152,51 @@ export default function HomePage() {
                 </Card>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Contraoferta Ultra Premium vs Booking / Airbnb */}
+        <section id="ventajas" className="section-pad border-y border-ghost">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Ventaja directa"
+              title="Por qué reservar aquí supera a Booking y Airbnb"
+              description="Sin comisiones ocultas de intermediarios ni tarifas en PDF desactualizadas. Todo el valor vuelve en experiencias reales durante tu estadía."
+            />
+            <div className="overflow-hidden rounded-[12px] border border-ghost-strong bg-surface">
+              <div className="grid grid-cols-12 border-b border-ghost-strong bg-bg px-5 py-3.5 text-xs font-medium uppercase tracking-wider text-outline">
+                <div className="col-span-4">Beneficio</div>
+                <div className="col-span-4">Booking / Airbnb</div>
+                <div className="col-span-4 text-on-surface">Directo en Bosque Vivo</div>
+              </div>
+              <div className="divide-y divide-ghost">
+                {DIRECT_COMPARISON.map((row) => (
+                  <div key={row.axis} className="grid grid-cols-1 gap-3 px-5 py-4 sm:grid-cols-12 sm:gap-4">
+                    <div className="text-sm font-medium text-on-surface sm:col-span-4">{row.axis}</div>
+                    <div className="flex items-start gap-2 text-xs leading-relaxed text-on-surface-variant sm:col-span-4">
+                      <Minus className="mt-0.5 h-3.5 w-3.5 shrink-0 text-outline" />
+                      <span>{row.ota}</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-xs font-medium leading-relaxed text-on-surface sm:col-span-4">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-on-surface" />
+                      <span>{row.direct}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Pieza Distintiva: Selector de Temporada & Experiencias */}
+        <section id="temporadas" className="section-pad bg-surface">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Lago Ranco todo el año"
+              title="Cada estación transforma el bosque y tu experiencia"
+              description="Explora el clima, las actividades recomendadas y los beneficios exclusivos de temporada baja y alta."
+            />
+            <SeasonExperienceGuide />
           </div>
         </section>
 
@@ -166,6 +268,7 @@ export default function HomePage() {
         </section>
       </main>
       <Footer />
+      <WhatsAppFab />
     </>
   );
 }

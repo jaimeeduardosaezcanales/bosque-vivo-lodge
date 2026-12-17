@@ -7,6 +7,8 @@ export interface CabinOption {
   nightlyClp: number;
   highlight: string;
   description: string;
+  image: string;
+  imageAlt: string;
   features: readonly string[];
 }
 
@@ -21,6 +23,8 @@ export const CABINS: readonly CabinOption[] = [
     highlight: "Ideal parejas",
     description:
       "Cabaña íntima en madera nativa con ventanales piso-techo, bosca a leña y terraza privada orientada al atardecer.",
+    image: "/images/cabin-arrayan.jpg",
+    imageAlt: "Interior del Refugio Arrayán con cama king, bosca encendida y ventanales hacia el bosque nativo",
     features: ["Cama King & ropa de algodón 400 hilos", "Terraza privada con fogón", "Wi-Fi Starlink + cafetera espresso"],
   },
   {
@@ -33,6 +37,8 @@ export const CABINS: readonly CabinOption[] = [
     highlight: "Más reservada",
     description:
       "Arquitectura contemporánea elevada sobre pilotes, cocina equipada completa y deck privado listo para tinaja.",
+    image: "/images/cabin-coihue.jpg",
+    imageAlt: "Suite Coihue elevada sobre pilotes entre árboles nativos con deck de cedro al atardecer",
     features: ["2 dormitorios independientes", "Cocina de autor equipada", "Calefacción central silenciosa"],
   },
   {
@@ -45,6 +51,8 @@ export const CABINS: readonly CabinOption[] = [
     highlight: "Familias & grupos",
     description:
       "Residencia boutique con bajada privada al muelle, quincho cubierto, living panorámico y tinaja de ciprés.",
+    image: "/images/cabin-lago.jpg",
+    imageAlt: "Casa del Lago frente al agua en Lago Ranco con tinaja caliente de ciprés y muelle privado",
     features: ["3 dormitorios en suite", "Muelle privado + kayaks incluidos", "Quincho interior y terraza panorámica"],
   },
 ] as const;
