@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { DirectBookingCalculator } from "@/components/DirectBookingCalculator";
 import { SeasonExperienceGuide } from "@/components/SeasonExperienceGuide";
+import { LodgeMarquee } from "@/components/LodgeMarquee";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { CABINS, FAQS, PROCESS_STEPS } from "@/data/b2b";
 import { SITE } from "@/lib/site";
@@ -60,7 +61,7 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="hero-kenburns object-cover object-center"
           />
           <div
             aria-hidden="true"
@@ -126,8 +127,20 @@ export default function HomePage() {
                 <p className="mt-0.5 text-xs text-white/70">Exclusivo para reservas directas</p>
               </div>
             </div>
+            <div className="flex justify-center pb-3">
+              <a
+                href="#servicios"
+                className="flex flex-col items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.25em] text-white/60 transition-colors hover:text-white"
+              >
+                <span>Scroll</span>
+                <span className="h-5 w-px bg-white/35" />
+              </a>
+            </div>
           </div>
         </section>
+
+        {/* Banner deslizante sutil */}
+        <LodgeMarquee />
 
         {/* Cabañas */}
         <section id="servicios" className="section-pad bg-surface">
