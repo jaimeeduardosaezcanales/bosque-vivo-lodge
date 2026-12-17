@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
@@ -53,50 +52,78 @@ export default function HomePage() {
     <>
       <Navbar ctaLabel="Simular estadía" ctaHref="#reservar" />
       <main>
-        {/* Hero */}
-        <section className="section-pad border-b border-ghost">
-          <div className="shell">
-            <div className="max-w-4xl">
+        {/* Hero Full-Bleed Hospitalidad */}
+        <section className="relative flex min-h-[86svh] flex-col justify-between overflow-hidden border-b border-ghost bg-[#131d18]">
+          <Image
+            src="/images/hero-lodge.jpg"
+            alt="Vista arquitectónica de Bosque Vivo Lodge frente al Lago Ranco rodeado de bosque nativo"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#101a15]/88 via-[#101a15]/58 to-[#101a15]/25"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#101a15]/85 via-transparent to-[#101a15]/30"
+          />
+
+          <div className="shell relative z-10 flex flex-1 flex-col justify-center py-20 sm:py-24">
+            <div className="max-w-3xl">
               <div className="mb-6 flex flex-wrap items-center gap-3">
-                <span className="rounded-[5px] border border-ghost-strong bg-surface px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">
+                <span className="rounded-[5px] border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                   Demo Hospitalidad · Studio Onyx
                 </span>
-                <p className="type-label">
+                <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/80">
                   {SITE.name} · {SITE.city}
-                </p>
+                </span>
               </div>
-              <h1 className="type-display text-on-surface">
-                Cabañas boutique frente al bosque nativo. Reserva directa sin comisiones.
+              <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.7rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
+                Refugios de autor frente al Lago Ranco. Reserva directa sin comisiones.
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-surface-variant">
-                Desconexión real a orillas del Lago Ranco con arquitectura en madera nativa, tinajas privadas de ciprés
-                y tarifa directa garantizada — hasta un 18% menos que en plataformas intermediarias.
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+                Arquitectura en madera nativa, tinajas privadas de ciprés y silencio real en la selva valdiviana — con
+                tarifa directa garantizada hasta un 18% menor que en Booking o Airbnb.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <ButtonLink href="#reservar">
-                  Simular reserva directa <ArrowRight className="h-4 w-4" />
-                </ButtonLink>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
-                  href={SITE.whatsappHref("Hola, me gustaría consultar disponibilidad en Bosque Vivo Lodge.")}
+                  href="#reservar"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-[12px] bg-[#faf8f4] px-6 text-sm font-semibold text-[#171c19] transition-opacity hover:opacity-90"
+                >
+                  Simular estadía y ahorro <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={SITE.whatsappHref("Hola Bosque Vivo Lodge, quiero consultar disponibilidad directa en Lago Ranco.")}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-11 items-center px-3 text-sm font-medium text-on-surface-variant hover:text-on-surface"
+                  className="inline-flex h-12 items-center justify-center rounded-[12px] border border-white/30 bg-white/10 px-6 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
                 >
-                  Hablar con anfitriones →
+                  Consultar fechas por WhatsApp →
                 </a>
               </div>
             </div>
+          </div>
 
-            <div className="mt-12 overflow-hidden rounded-[12px] border border-ghost-strong bg-surface">
-              <div className="relative aspect-[16/9] w-full">
-                <Image
-                  src="/images/hero-lodge.jpg"
-                  alt="Vista nocturna arquitectónica de Bosque Vivo Lodge frente al Lago Ranco rodeado de bosque nativo"
-                  fill
-                  priority
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="object-cover"
-                />
+          <div className="relative z-10 border-t border-white/15 bg-[#101a15]/70 backdrop-blur-md">
+            <div className="shell grid grid-cols-2 gap-6 py-5 lg:grid-cols-4">
+              <div>
+                <p className="font-display text-sm font-semibold text-white">0% comisión de plataforma</p>
+                <p className="mt-0.5 text-xs text-white/70">Ahorra ~18% vs. Booking y Airbnb</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">Tinaja de cortesía</p>
+                <p className="mt-0.5 text-xs text-white/70">1 carga incluida en estadías 3+ noches</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">Bloqueo con 30%</p>
+                <p className="mt-0.5 text-xs text-white/70">Saldo al check-in y cambio sin multa</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">Late check-out 14:00</p>
+                <p className="mt-0.5 text-xs text-white/70">Exclusivo para reservas directas</p>
               </div>
             </div>
           </div>

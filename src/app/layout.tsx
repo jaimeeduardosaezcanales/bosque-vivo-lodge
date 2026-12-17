@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { fontVariables } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
-import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,8 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={SITE.lang} className={fontVariables} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
+    <html lang={SITE.lang} className={fontVariables}>
       <body className="min-h-dvh bg-bg text-on-surface antialiased">{children}</body>
     </html>
   );

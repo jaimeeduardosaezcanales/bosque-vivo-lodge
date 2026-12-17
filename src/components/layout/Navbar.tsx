@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { SITE } from "@/lib/site";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_LINKS = [
   {
@@ -48,17 +47,15 @@ export function Navbar({ ctaLabel = "Contactar", ctaHref = "#contacto" }: { ctaL
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggle />
           <Link
             href={ctaHref}
-            className="inline-flex h-10 items-center justify-center rounded-[12px] border border-ghost-strong px-4 text-sm font-medium text-on-surface transition-colors hover:bg-raised"
+            className="inline-flex h-10 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-medium text-on-primary transition-opacity hover:opacity-90"
           >
             {ctaLabel}
           </Link>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
