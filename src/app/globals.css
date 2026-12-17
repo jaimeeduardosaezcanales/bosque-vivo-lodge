@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   BOSQUE VIVO LODGE — Sistema de diseño (Onyx Lux)
+   Esquema: dark · Radio: lux · Sombras: ninguna
+
+   RATIOS WCAG 2.2 AUDITADOS:
+   OK  16.21:1  onSurface sobre bg (titulares y texto principal)
+   OK   8.90:1  onSurfaceVariant sobre bg (cuerpo de texto)
+   OK   6.50:1  outline sobre bg (metadatos, texto legal)
+   OK   1.46:1  outlineVariant sobre bg (SOLO bordes — no texto)
+   OK  16.21:1  onPrimary sobre relleno primary (botón primario)
+   OK  16.21:1  primary sobre bg (borde, línea, SVG — no texto)
+   OK  16.21:1  accent sobre bg (acento TEXTUAL y anillo de foco)
+   OK  16.21:1  onAccent sobre relleno accent (hover / badge)
+   OK   1.11:1  surface vs bg (jerarquía tonal de tarjetas)
+   ========================================================================= */
+
+:root {
+  --bg: #07080a;
+  --surface: #14161a;
+  --surface-alt: #0f1115;
+  --raised: #1c1f25;
+  --raised-glass: rgb(7 8 10 / 0.92);
+
+  --on-surface: #e6e7eb;
+  --on-surface-variant: #a9adb5;
+  --outline: #8e939e;
+  --outline-variant: #2a2d35;
+
+  --primary: #e6e7eb;
+  --on-primary: #07080a;
+  --accent: #e6e7eb;
+  --on-accent: #07080a;
+
+  --ghost: rgb(230 231 235 / 14%);
+  --ghost-strong: rgb(230 231 235 / 30%);
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f6f8;
+  --surface: #eaedf1;
+  --surface-alt: #ffffff;
+  --raised: #d9dee5;
+  --raised-glass: rgb(245 246 248 / 0.84);
+  --on-surface: #14161a;
+  --on-surface-variant: #515861;
+  --outline: #5b626c;
+  --outline-variant: #cbd1da;
+  --primary: #14161a;
+  --on-primary: #f5f6f8;
+  --accent: #14161a;
+  --on-accent: #f5f6f8;
+  --ghost: rgb(20 22 26 / 14%);
+  --ghost-strong: rgb(20 22 26 / 30%);
+  color-scheme: light;
+}
+
+/* Contenido dependiente del tema sin hydration mismatch */
+:root[data-theme="light"] [data-theme-show="dark"],
+:root:not([data-theme="light"]) [data-theme-show="light"] {
+  display: none;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-raised: var(--raised);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-ghost: var(--ghost);
+  --color-ghost-strong: var(--ghost-strong);
+
+  --font-display: var(--font-display), Inter, system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Escala Onyx Lux: 12px tarjetas/botones, 8px frames, 5px chips */
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  /* Sin sombras: la profundidad es tonal (superficie sobre base + borde 1px) */
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+  --inset-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--bg);
+    color: var(--on-surface);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--on-surface);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display), Inter, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  p, li, dd, blockquote {
+    text-wrap: pretty;
+  }
+
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Utilidades de layout y tipografía de rol */
+.shell {
+  width: min(1280px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.glass {
+  background-color: var(--raised-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.type-display {
+  font-family: var(--font-display), Inter, system-ui, sans-serif;
+  font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.type-h2 {
+  font-family: var(--font-display), Inter, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.type-h3 {
+  font-family: var(--font-display), Inter, system-ui, sans-serif;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.type-label {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--outline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f7f7f7;
+    --on-surface: #111111;
+    --on-surface-variant: #333333;
+    --outline: #555555;
+    --outline-variant: #cccccc;
+    --primary: #6d6d6f;
+    --accent: #6d6d6f;
+    color-scheme: light;
+  }
+}
