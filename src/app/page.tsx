@@ -6,10 +6,12 @@ import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { DirectBookingCalculator } from "@/components/DirectBookingCalculator";
+import { CabinGallerySection } from "@/components/CabinGallerySection";
+import { LagoRancoMapAndAvailability } from "@/components/LagoRancoMapAndAvailability";
 import { SeasonExperienceGuide } from "@/components/SeasonExperienceGuide";
 import { LodgeMarquee } from "@/components/LodgeMarquee";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
-import { CABINS, FAQS, PROCESS_STEPS } from "@/data/b2b";
+import { FAQS, PROCESS_STEPS } from "@/data/b2b";
 import { SITE } from "@/lib/site";
 
 const DIRECT_COMPARISON = [
@@ -39,14 +41,6 @@ const DIRECT_COMPARISON = [
     direct: "Late check-out hasta las 14:00 (sujeto a disponibilidad)",
   },
 ] as const;
-
-function formatClp(amount: number) {
-  return new Intl.NumberFormat("es-CL", {
-    style: "currency",
-    currency: "CLP",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
 
 export default function HomePage() {
   return (
@@ -148,50 +142,21 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Refugios"
               title="Tres cabañas independientes rodeadas de bosque nativo"
-              description="Privacidad real, arquitectura contemporánea en madera y equipamiento completo para escapadas en pareja, familia o teletrabajo."
+              description="Privacidad real, arquitectura contemporánea en madera y galería interactiva para recorrer cada espacio antes de reservar."
             />
-            <div className="grid gap-6 md:grid-cols-3">
-              {CABINS.map((cabin) => (
-                <Card key={cabin.id} interactive className="flex flex-col justify-between overflow-hidden bg-bg p-0">
-                  <div>
-                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-ghost">
-                      <Image
-                        src={cabin.image}
-                        alt={cabin.imageAlt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 420px"
-                        className="object-cover transition-transform duration-500 hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-6 pb-0">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-outline">{cabin.step}</span>
-                        <span className="rounded-[5px] border border-ghost-strong px-2 py-0.5 text-[11px] text-on-surface-variant">
-                          {cabin.highlight}
-                        </span>
-                      </div>
-                      <h3 className="type-h3 mt-4 text-on-surface">{cabin.name}</h3>
-                      <p className="mt-1 text-xs text-outline">{cabin.area}</p>
-                      <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">{cabin.description}</p>
-                      <ul className="mt-4 space-y-2 border-t border-ghost pt-4 text-xs text-on-surface-variant">
-                        {cabin.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2">
-                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-on-surface" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="mx-6 my-6 flex items-baseline justify-between border-t border-ghost pt-4">
-                    <span className="text-xs text-on-surface-variant">Tarifa directa</span>
-                    <span className="font-display text-lg font-semibold text-on-surface">
-                      {formatClp(cabin.nightlyClp)} <span className="text-xs font-normal text-outline">/ noche</span>
-                    </span>
-                  </div>
-                </Card>
-              ))}
-            </div>
+            <CabinGallerySection />
+          </div>
+        </section>
+
+        {/* Mapa de distancias y disponibilidad */}
+        <section id="ubicacion" className="section-pad border-y border-ghost">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Ubicación y calendario"
+              title="Distancias reales en Lago Ranco y disponibilidad directa"
+              description="Explora tiempos en auto a aeropuertos, Parque Futangue y termas, y revisa fechas libres del mes."
+            />
+            <LagoRancoMapAndAvailability />
           </div>
         </section>
 

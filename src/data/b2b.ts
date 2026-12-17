@@ -9,6 +9,7 @@ export interface CabinOption {
   description: string;
   image: string;
   imageAlt: string;
+  gallery: readonly { src: string; caption: string }[];
   features: readonly string[];
 }
 
@@ -25,6 +26,11 @@ export const CABINS: readonly CabinOption[] = [
       "Cabaña íntima en madera nativa con ventanales piso-techo, bosca a leña y terraza privada orientada al atardecer.",
     image: "/images/cabin-arrayan.jpg",
     imageAlt: "Interior del Refugio Arrayán con cama king, bosca encendida y ventanales hacia el bosque nativo",
+    gallery: [
+      { src: "/images/cabin-arrayan.jpg", caption: "Dormitorio principal con vista al bosque y bosca" },
+      { src: "/images/arrayan-deck.jpg", caption: "Terraza privada de cedro con fogón al atardecer" },
+      { src: "/images/arrayan-bath.jpg", caption: "Baño spa con tina exenta frente a la selva valdiviana" },
+    ],
     features: ["Cama King & ropa de algodón 400 hilos", "Terraza privada con fogón", "Wi-Fi Starlink + cafetera espresso"],
   },
   {
@@ -39,6 +45,11 @@ export const CABINS: readonly CabinOption[] = [
       "Arquitectura contemporánea elevada sobre pilotes, cocina equipada completa y deck privado listo para tinaja.",
     image: "/images/cabin-coihue.jpg",
     imageAlt: "Suite Coihue elevada sobre pilotes entre árboles nativos con deck de cedro al atardecer",
+    gallery: [
+      { src: "/images/cabin-coihue.jpg", caption: "Suite elevada sobre pilotes entre coihues nativos" },
+      { src: "/images/arrayan-deck.jpg", caption: "Deck privado rodeado de helechos y bosque nativo" },
+      { src: "/images/hero-lodge.jpg", caption: "Vista panorámica del entorno al caer la tarde" },
+    ],
     features: ["2 dormitorios independientes", "Cocina de autor equipada", "Calefacción central silenciosa"],
   },
   {
@@ -53,6 +64,11 @@ export const CABINS: readonly CabinOption[] = [
       "Residencia boutique con bajada privada al muelle, quincho cubierto, living panorámico y tinaja de ciprés.",
     image: "/images/cabin-lago.jpg",
     imageAlt: "Casa del Lago frente al agua en Lago Ranco con tinaja caliente de ciprés y muelle privado",
+    gallery: [
+      { src: "/images/cabin-lago.jpg", caption: "Tinaja caliente de ciprés y muelle privado en Lago Ranco" },
+      { src: "/images/hero-lodge.jpg", caption: "Arquitectura en madera frente al espejo de agua" },
+      { src: "/images/arrayan-bath.jpg", caption: "Terminaciones spa en piedra y cedro nativo" },
+    ],
     features: ["3 dormitorios en suite", "Muelle privado + kayaks incluidos", "Quincho interior y terraza panorámica"],
   },
 ] as const;
